@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #04070d;
+  --foreground: #f2f5fa;
+  --muted: #b6bfcd;
+  --faint: #9ea8b9;
+  --line: #ffffff14;
+  --line-strong: #ffffff26;
+  --blue: #0a84ff;
+  --accent-foreground: #58b2ff;
+  --glass: #0e121b80;
+  --sidebar-glass: #1216218f;
+  --glass-blur: blur(30px) saturate(150%) brightness(0.5);
+  --glass-shadow: 0 1px 2px #0000004d, 0 20px 44px -22px #000000bf;
+  --glass-glow:
+    inset 0 0 0 1px #ffffff14, inset 0 1px 0 #ffffff38,
+    inset 0 18px 30px -24px #ffffff2e;
+  --glass-edge: #ffffff3d;
+  --glass-edge-secondary: #ffffff0a;
+  --sheen: linear-gradient(#ffffff12, transparent 40%);
+  --wall: linear-gradient(140deg, #050b17 0%, #04070d 55%, #03100f 100%);
+  --control: #ffffff09;
+  --raised: #111a27;
+  --green: #58df9e;
+  --amber: #edbe75;
+  --danger: #ff8e9b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #e7ecf3;
+  --foreground: #0b1220;
+  --muted: #3f4757;
+  --faint: #4c5566;
+  --line: #0f192d14;
+  --line-strong: #0f192d26;
+  --blue: #007aff;
+  --accent-foreground: #0059bd;
+  --glass: #ffffff70;
+  --sidebar-glass: #ffffff80;
+  --glass-blur: blur(30px) saturate(200%);
+  --glass-shadow: 0 1px 1px #0f1e3c0a, 0 18px 40px -22px #0f1e3c61;
+  --glass-glow:
+    inset 0 0 0 1px #ffffff59, inset 0 1px 0 #fffffff2,
+    inset 0 -1px 0 #ffffff40, inset 0 18px 30px -24px #ffffffe6;
+  --glass-edge: #fffffff2;
+  --glass-edge-secondary: #ffffff40;
+  --sheen: linear-gradient(#ffffff6b, #ffffff14 22%, transparent 45%);
+  --wall: linear-gradient(140deg, #dce8f8 0%, #edf2f9 45%, #e2f1ee 100%);
+  --control: #11365d09;
+  --raised: #ffffff;
+  --green: #147046;
+  --amber: #966018;
+  --danger: #b62b44;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--blue);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-control: var(--control);
+  --color-raised: var(--raised);
+  --color-success: var(--green);
+  --color-warning: var(--amber);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-iransans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    min-height: 100%;
+    scroll-padding-top: 100px;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-iransans), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    isolation: isolate;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  small {
+    font-size: inherit;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: #0878d8;
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid #59b5ff;
+    outline-offset: 4px;
+    border-radius: 5px;
+  }
+  input::placeholder {
+    color: var(--faint);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: var(--glass) url("/grain.png") repeat;
+    background-size: 128px auto;
+    background-blend-mode: soft-light;
+    backdrop-filter: var(--glass-blur);
+    border: 0;
+    border-radius: 26px;
+    box-shadow: var(--glass-glow), var(--glass-shadow);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--sheen);
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      var(--glass-edge) 0%,
+      var(--glass-edge-secondary) 32%,
+      transparent 52%,
+      var(--glass-edge-secondary) 74%,
+      color-mix(in oklab, var(--glass-edge) 70%, transparent) 100%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
